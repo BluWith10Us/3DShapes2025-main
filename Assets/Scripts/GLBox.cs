@@ -8,11 +8,13 @@ public class GLBoxColumn : GLShape
     {
         Vector3 s = size * 0.5f;
 
+        // Bottom vertices
         Vector3 a = new Vector3(-s.x, -s.y, -s.z);
         Vector3 b = new Vector3(s.x, -s.y, -s.z);
         Vector3 c = new Vector3(s.x, -s.y, s.z);
         Vector3 d = new Vector3(-s.x, -s.y, s.z);
 
+        // Top vertices
         Vector3 e = a + Vector3.up * size.y;
         Vector3 f = b + Vector3.up * size.y;
         Vector3 g = c + Vector3.up * size.y;
@@ -20,23 +22,23 @@ public class GLBoxColumn : GLShape
 
         Begin(mat);
 
-        // Bottom
-        GL.Vertex(a); GL.Vertex(b);
-        GL.Vertex(b); GL.Vertex(c);
-        GL.Vertex(c); GL.Vertex(d);
-        GL.Vertex(d); GL.Vertex(a);
+        // --- Bottom ---
+        GL.Vertex(TransformPoint(a)); GL.Vertex(TransformPoint(b));
+        GL.Vertex(TransformPoint(b)); GL.Vertex(TransformPoint(c));
+        GL.Vertex(TransformPoint(c)); GL.Vertex(TransformPoint(d));
+        GL.Vertex(TransformPoint(d)); GL.Vertex(TransformPoint(a));
 
-        // Top
-        GL.Vertex(e); GL.Vertex(f);
-        GL.Vertex(f); GL.Vertex(g);
-        GL.Vertex(g); GL.Vertex(h);
-        GL.Vertex(h); GL.Vertex(e);
+        // --- Top ---
+        GL.Vertex(TransformPoint(e)); GL.Vertex(TransformPoint(f));
+        GL.Vertex(TransformPoint(f)); GL.Vertex(TransformPoint(g));
+        GL.Vertex(TransformPoint(g)); GL.Vertex(TransformPoint(h));
+        GL.Vertex(TransformPoint(h)); GL.Vertex(TransformPoint(e));
 
-        // Sides
-        GL.Vertex(a); GL.Vertex(e);
-        GL.Vertex(b); GL.Vertex(f);
-        GL.Vertex(c); GL.Vertex(g);
-        GL.Vertex(d); GL.Vertex(h);
+        // --- Sides ---
+        GL.Vertex(TransformPoint(a)); GL.Vertex(TransformPoint(e));
+        GL.Vertex(TransformPoint(b)); GL.Vertex(TransformPoint(f));
+        GL.Vertex(TransformPoint(c)); GL.Vertex(TransformPoint(g));
+        GL.Vertex(TransformPoint(d)); GL.Vertex(TransformPoint(h));
 
         End();
     }

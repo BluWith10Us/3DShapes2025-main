@@ -9,7 +9,6 @@ public class GLCapsule : GLShape
     public override void Draw(Material mat)
     {
         float halfBody = (height * 0.5f) - radius;
-
         if (halfBody < 0) halfBody = 0;
 
         Begin(mat);
@@ -27,23 +26,21 @@ public class GLCapsule : GLShape
             Vector3 p4 = new Vector3(Mathf.Cos(t2) * radius, halfBody, Mathf.Sin(t2) * radius);
 
             // bottom ring
-            GL.Vertex(p1);
-            GL.Vertex(p2);
+            GL.Vertex(TransformPoint(p1)); GL.Vertex(TransformPoint(p2));
+            GL.Vertex(TransformPoint(p1)); GL.Vertex(TransformPoint(p3));
 
             // top ring
-            GL.Vertex(p3);
-            GL.Vertex(p4);
+            GL.Vertex(TransformPoint(p3)); GL.Vertex(TransformPoint(p4));
 
             // vertical
-            GL.Vertex(p1);
-            GL.Vertex(p3);
+            GL.Vertex(TransformPoint(p1)); GL.Vertex(TransformPoint(p3));
         }
 
         // --- Top Hemisphere ---
         for (int lat = 0; lat < segments / 2; lat++)
         {
-            float a1 = Mathf.PI * lat / (segments);
-            float a2 = Mathf.PI * (lat + 1) / (segments);
+            float a1 = Mathf.PI * lat / segments;
+            float a2 = Mathf.PI * (lat + 1) / segments;
 
             for (int lon = 0; lon < segments; lon++)
             {
@@ -68,19 +65,16 @@ public class GLCapsule : GLShape
                     Mathf.Sin(t1) * Mathf.Sin(a2)
                 ) * radius;
 
-                GL.Vertex(p1);
-                GL.Vertex(p2);
-
-                GL.Vertex(p1);
-                GL.Vertex(p3);
+                GL.Vertex(TransformPoint(p1)); GL.Vertex(TransformPoint(p2));
+                GL.Vertex(TransformPoint(p1)); GL.Vertex(TransformPoint(p3));
             }
         }
 
         // --- Bottom Hemisphere ---
         for (int lat = 0; lat < segments / 2; lat++)
         {
-            float a1 = Mathf.PI * lat / (segments);
-            float a2 = Mathf.PI * (lat + 1) / (segments);
+            float a1 = Mathf.PI * lat / segments;
+            float a2 = Mathf.PI * (lat + 1) / segments;
 
             for (int lon = 0; lon < segments; lon++)
             {
@@ -105,11 +99,8 @@ public class GLCapsule : GLShape
                     Mathf.Sin(t1) * Mathf.Sin(a2)
                 ) * radius;
 
-                GL.Vertex(p1);
-                GL.Vertex(p2);
-
-                GL.Vertex(p1);
-                GL.Vertex(p3);
+                GL.Vertex(TransformPoint(p1)); GL.Vertex(TransformPoint(p2));
+                GL.Vertex(TransformPoint(p1)); GL.Vertex(TransformPoint(p3));
             }
         }
 

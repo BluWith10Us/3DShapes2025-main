@@ -23,14 +23,9 @@ public class GLCylinder : GLShape
             Vector3 p3 = new Vector3(Mathf.Cos(t1) * radius, halfH, Mathf.Sin(t1) * radius);
             Vector3 p4 = new Vector3(Mathf.Cos(t2) * radius, halfH, Mathf.Sin(t2) * radius);
 
-            // Bottom circle
-            GL.Vertex(p1); GL.Vertex(p2);
-
-            // Top circle
-            GL.Vertex(p3); GL.Vertex(p4);
-
-            // Vertical lines
-            GL.Vertex(p1); GL.Vertex(p3);
+            GL.Vertex(TransformPoint(p1)); GL.Vertex(TransformPoint(p2));
+            GL.Vertex(TransformPoint(p3)); GL.Vertex(TransformPoint(p4));
+            GL.Vertex(TransformPoint(p1)); GL.Vertex(TransformPoint(p3));
         }
 
         End();

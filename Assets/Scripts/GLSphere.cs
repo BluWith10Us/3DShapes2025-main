@@ -9,34 +9,43 @@ public class GLSphere : GLShape
     {
         Begin(mat);
 
-        // XY circle
+        // --- XY circle ---
         for (int i = 0; i < segments; i++)
         {
             float t1 = i * Mathf.PI * 2f / segments;
             float t2 = (i + 1) * Mathf.PI * 2f / segments;
 
-            GL.Vertex(new Vector3(Mathf.Cos(t1) * radius, Mathf.Sin(t1) * radius, 0));
-            GL.Vertex(new Vector3(Mathf.Cos(t2) * radius, Mathf.Sin(t2) * radius, 0));
+            Vector3 p1 = new Vector3(Mathf.Cos(t1) * radius, Mathf.Sin(t1) * radius, 0);
+            Vector3 p2 = new Vector3(Mathf.Cos(t2) * radius, Mathf.Sin(t2) * radius, 0);
+
+            GL.Vertex(TransformPoint(p1));
+            GL.Vertex(TransformPoint(p2));
         }
 
-        // XZ circle
+        // --- XZ circle ---
         for (int i = 0; i < segments; i++)
         {
             float t1 = i * Mathf.PI * 2f / segments;
             float t2 = (i + 1) * Mathf.PI * 2f / segments;
 
-            GL.Vertex(new Vector3(Mathf.Cos(t1) * radius, 0, Mathf.Sin(t1) * radius));
-            GL.Vertex(new Vector3(Mathf.Cos(t2) * radius, 0, Mathf.Sin(t2) * radius));
+            Vector3 p1 = new Vector3(Mathf.Cos(t1) * radius, 0, Mathf.Sin(t1) * radius);
+            Vector3 p2 = new Vector3(Mathf.Cos(t2) * radius, 0, Mathf.Sin(t2) * radius);
+
+            GL.Vertex(TransformPoint(p1));
+            GL.Vertex(TransformPoint(p2));
         }
 
-        // YZ circle
+        // --- YZ circle ---
         for (int i = 0; i < segments; i++)
         {
             float t1 = i * Mathf.PI * 2f / segments;
             float t2 = (i + 1) * Mathf.PI * 2f / segments;
 
-            GL.Vertex(new Vector3(0, Mathf.Cos(t1) * radius, Mathf.Sin(t1) * radius));
-            GL.Vertex(new Vector3(0, Mathf.Cos(t2) * radius, Mathf.Sin(t2) * radius));
+            Vector3 p1 = new Vector3(0, Mathf.Cos(t1) * radius, Mathf.Sin(t1) * radius);
+            Vector3 p2 = new Vector3(0, Mathf.Cos(t2) * radius, Mathf.Sin(t2) * radius);
+
+            GL.Vertex(TransformPoint(p1));
+            GL.Vertex(TransformPoint(p2));
         }
 
         End();

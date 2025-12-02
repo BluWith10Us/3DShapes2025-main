@@ -7,6 +7,8 @@ public class GLPyramid : GLShape
     public override void Draw(Material mat)
     {
         float s = size;
+
+        // Geometry points
         Vector3 top = new Vector3(0, s, 0);
 
         Vector3 a = new Vector3(-s, 0, -s);
@@ -16,17 +18,17 @@ public class GLPyramid : GLShape
 
         Begin(mat);
 
-        // Base square
-        GL.Vertex(a); GL.Vertex(b);
-        GL.Vertex(b); GL.Vertex(c);
-        GL.Vertex(c); GL.Vertex(d);
-        GL.Vertex(d); GL.Vertex(a);
+        // --- Base square ---
+        GL.Vertex(TransformPoint(a)); GL.Vertex(TransformPoint(b));
+        GL.Vertex(TransformPoint(b)); GL.Vertex(TransformPoint(c));
+        GL.Vertex(TransformPoint(c)); GL.Vertex(TransformPoint(d));
+        GL.Vertex(TransformPoint(d)); GL.Vertex(TransformPoint(a));
 
-        // Sides
-        GL.Vertex(a); GL.Vertex(top);
-        GL.Vertex(b); GL.Vertex(top);
-        GL.Vertex(c); GL.Vertex(top);
-        GL.Vertex(d); GL.Vertex(top);
+        // --- Sides ---
+        GL.Vertex(TransformPoint(a)); GL.Vertex(TransformPoint(top));
+        GL.Vertex(TransformPoint(b)); GL.Vertex(TransformPoint(top));
+        GL.Vertex(TransformPoint(c)); GL.Vertex(TransformPoint(top));
+        GL.Vertex(TransformPoint(d)); GL.Vertex(TransformPoint(top));
 
         End();
     }
